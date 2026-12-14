@@ -25,7 +25,7 @@ A single-threaded, event-driven in-memory key-value and sorted-set server built 
 
 ## Build & Run
 
-```bash
+```text
 # Build server, CLI client, and benchmark binary
 make
 
