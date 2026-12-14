@@ -5,10 +5,14 @@ A single-threaded, event-driven in-memory key-value and sorted-set server built 
 ## Architecture
 
 - **Non-Blocking Event Loop (`poll()`):** Single-threaded reactor loop over non-blocking TCP sockets with per-connection `incoming` and `outgoing` byte buffers, pipelined request draining, and optimistic non-blocking writes.
+
 - **Binary Length-Prefixed & Typed Wire Protocol:** Custom length-prefixed binary request framing (`[u32 msg_len][u32 n_args][u32 len_1][bytes_1]...`) with typed TLV responses (`NIL`, `ERR`, `STR`, `INT`, `DBL`, `ARR`), eliminating delimiter scanning and ASCII integer parsing overhead.
+
 - **Intrusive Hash Table with Incremental Rehashing:** Open-chaining hash map utilizing FNV-1a hashing and intrusive `HNode` links (`container_of`) to avoid wrapper allocations. Upon exceeding the load-factor threshold, entries migrate incrementally across subsequent lookups, insertions, and deletions (`k_rehashing_work = 128` entries per operation), amortizing resize overhead and bounding tail latency.
+
 - **Augmented AVL Sorted Sets (`zset`):** Dual-indexed within a single `ZNode` allocation by an intrusive hash table ($O(1)$ member score lookup) and a height-balanced intrusive AVL tree augmented with subtree sizes ($O(\log M)$ rank-offset range queries via `zquery`).
-- **$O(1)$ Idle Connection Management:** Intrusive circular doubly-linked list (`DList`) maintains active connections ordered by monotonic last-activity timestamps (`CLOCK_MONOTONIC`), enabling $O(1)$ recency updates on I/O, exact $O(1)$ `poll()` timeout calculation from the head node, and $O(1)$ eviction of connections exceeding the configurable idle threshold (`k_idle_timeout_ms = 30'000` ms).
+
+- **$O(1)$ Idle Connection Management:** Intrusive circular doubly-linked list (`DList`) maintains active connections ordered by monotonic last-activity timestamps (`CLOCK_MONOTONIC`), enabling $O(1)$ recency updates on I/O, exact $O(1)$ `poll()` timeout calculation from the head node, and $O(1)$ eviction of connections exceeding the configurable idle threshold (`k_idle_timeout_ms = 30'000`).
 
 ## Supported Commands
 
