@@ -21,7 +21,7 @@ A single-threaded, event-driven in-memory key-value and sorted-set server built 
 | `zadd` | `zadd <zset> <score> <member>` | $O(\log M)$ | Insert or update member score in sorted set |
 | `zrem` | `zrem <zset> <member>` | $O(\log M)$ | Remove member from sorted set |
 | `zscore` | `zscore <zset> <member>` | $O(1)$ | Query member score |
-| `zquery` | `zquery <zset> <score> <member> <offset> <limit>` | $O(\log M + K)$ | Seek `(score, member)` lower bound, skip `offset` ranks, return up to $\lceil \text{limit}/2 \rceil$ `(member, score)` pairs |
+| `zquery` | `zquery <zset> <score> <member> <offset> <limit>` | $O\left(\log M + K\right)$ | Seek `(score, member)` lower bound, skip `offset` ranks, return up to $\lceil \text{limit}/2 \rceil$ `(member, score)` pairs |
 
 ## Build & Run
 
