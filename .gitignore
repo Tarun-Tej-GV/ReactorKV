@@ -5,3 +5,4 @@ client
 a.out
 .zed/
 __pycache__/
+tests/*.py linguist-detectable=false
